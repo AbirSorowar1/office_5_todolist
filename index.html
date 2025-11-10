@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="./output.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
+        integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <title>To-Do App</title>
+</head>
+
+<body class="flex justify-center items-center min-h-screen bg-cover bg-center"
+    style="background-image: url('sunset-time-tropical-beach-sea-with-coconut-palm-tree.jpg');">
+
+    <div
+        class="container bg-white/20 backdrop-blur-md p-6 rounded-2xl shadow-2xl border-2 border-amber-50 w-[500px] sm:w-[400px]">
+        <div class="todoapp text-center gap-7">
+
+            <h1 class="text-white text-3xl font-bold mb-6 drop-shadow-lg">To-Do-App</h1>
+
+            <!-- Progress Bar -->
+            <div class="progress-bar-container flex flex-col items-center mb-6">
+                <div class="relative w-24 h-24">
+                    <svg class="w-24 h-24 transform -rotate-90" viewBox="0 0 36 36">
+                        <circle cx="18" cy="18" r="16" stroke="#e5e7eb" stroke-width="4" fill="none"></circle>
+                        <circle id="progress-circle" cx="18" cy="18" r="16" stroke="#f59e0b" stroke-width="4"
+                            fill="none" stroke-dasharray="100" stroke-dashoffset="100"></circle>
+                    </svg>
+                    <div
+                        class="absolute inset-0 flex flex-col items-center justify-center text-white font-bold text-sm">
+                        <span id="progress-text">Keep going</span>
+                        <span id="progress-count">0/0</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Input Area -->
+            <form class="input-area flex justify-between items-center gap-3 mb-6">
+                <input type="text" id="task-input"
+                    class="px-10 py-2 bg-amber-50 border-2 border-black rounded-lg outline-none w-64 text-gray-800 placeholder-gray-500"
+                    placeholder="Add a new task ...">
+                <button type="submit" id="add-task-button"
+                    class="bg-transparent hover:bg-white hover:text-amber-950 text-white px-4 py-2 rounded-lg shadow-md transition-all">
+                    <i class="fa-solid fa-plus"></i>
+                </button>
+            </form>
+
+            <!-- Filter Buttons -->
+            <div class="filter-buttons flex justify-center gap-3 mb-4">
+                <button id="show-all"
+                    class="bg-transparent text-white px-3 py-1 rounded hover:bg-amber-500 hover:text-amber-950 transition-all duration-300">All</button>
+                <button id="show-active"
+                    class="bg-transparent text-white px-3 py-1 rounded hover:bg-amber-500 hover:text-amber-950 transition-all duration-300">Active</button>
+                <button id="show-completed"
+                    class="bg-transparent text-white px-3 py-1 rounded hover:bg-amber-500 hover:text-amber-950 transition-all duration-300">Completed</button>
+            </div>
+
+
+            <!-- Clear Completed -->
+            <div class="clear-completed text-center mb-4">
+                <button id="clear-completed"
+                    class="bg-red-500 text-white px-4 py-1 rounded hover:bg-red-600 transition">Clear Completed</button>
+            </div>
+
+            <!-- Tasks List -->
+            <div class="todos-container flex flex-col items-center justify-between w-full">
+                <ul id="task-list" class="text-white w-full"></ul>
+                <img id="empty-image" class="empty-image w-60 h-60 object-contain mx-auto mt-4" src="To-do-image.jpg"
+                    alt="">
+            </div>
+
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+
+</body>
+
+</html>
